@@ -1,0 +1,52 @@
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+rows = 1000
+
+students = np.random.randint(100, 1000, rows)
+
+days = np.random.choice(
+    ['Monday', 'Tuesday', 'Wednesday',
+     'Thursday', 'Friday', 'Saturday'],
+    rows
+)
+
+menu_type = np.random.choice(
+    ['Rice', 'Chapati', 'Snacks', 'Mixed'],
+    rows
+)
+
+weather = np.random.choice(
+    ['Sunny', 'Rainy', 'Cloudy'],
+    rows
+)
+
+holiday = np.random.randint(0, 2, rows)
+
+special_event = np.random.randint(0, 2, rows)
+
+food_prepared = students * np.random.uniform(0.8, 1.2, rows)
+
+waste = (
+    food_prepared * 0.08
+    + holiday * 20
+    + special_event * 15
+    + np.random.normal(0, 10, rows)
+)
+
+df = pd.DataFrame({
+    'students': students,
+    'day': days,
+    'menu_type': menu_type,
+    'weather': weather,
+    'holiday': holiday,
+    'special_event': special_event,
+    'food_prepared': food_prepared,
+    'food_waste_kg': waste
+})
+
+df.to_csv("data/food_waste_data.csv", index=False)
+
+print("Dataset generated successfully!")
